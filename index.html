@@ -152,11 +152,9 @@ footer{max-width:1100px;margin:0 auto;padding:8px 16px 32px;font-size:12px;color
 </section>
 
 <section id="v-proof">
-<h1>Companies with a HIGH 3-year signal were about 3x more likely to crash</h1>
-<p class="sub">Crash = the company's own stock price fell more than 50% in the 12 months after the 10-K. FY2019–FY2024, 675 tech companies, 3,073 reports with a result.</p>
-<div class="card" style="margin-bottom:12px"><div class="lbl">Stock crashed &gt;50% in the next year, by 3-year signal</div><div id="pr1"></div></div>
-<div class="card"><div class="lbl">Same idea for a single report: crash rate by number of red flags</div><div id="pr2"></div>
-<p class="note">Checked on later years too: in 2023–2024 reports, 41% of companies with 4+ red flags crashed vs 11% with none. This is an alert, not a prediction: most flagged companies did not crash.</p></div>
+<h1>FY2023 reports: companies with 2+ red flags crashed about 4x more often</h1>
+<p class="sub">Crash = the stock lost more than half its value in the 12 months after the FY2023 10-K was filed.</p>
+<div class="card"><div style="font-weight:600">Example: FY2023 reports → stock in the next 12 months (mostly 2024)</div><div class="lbl">% of companies whose stock crashed · 596 companies</div><div id="pr1"></div><p class="note">An alert, not a prediction.</p></div>
 </section>
 </main>
 <footer>Data: SEC 10-K filings (FY2019–FY2024) and Yahoo Finance month-end prices. Each check compares a company with its own tech group. Student project; not investment advice.</footer>
@@ -269,9 +267,8 @@ function drawLine(){
 const ro=new ResizeObserver(drawLine);ro.observe($('fig'));
 
 function renderProof(){
- const bars=(rows,mx)=>rows.map(([l,v,n,c])=>`<div class="pb"><span style="font-weight:600">${l}</span><div><div class="t" style="width:${v/mx*100}%;background:${c}"></div><div class="lbl">${n.toLocaleString('en-US')} reports</div></div><b>${Math.round(v*100)}%</b></div>`).join('');
- $('pr1').innerHTML=bars([['HIGH',.3119,670,C.red],['MEDIUM',.1700,1012,C.ch],['LOW',.0870,1391,C.gr]],.32);
- $('pr2').innerHTML=bars([['4+ flags',.3641,184,C.red],['3 flags',.3043,138,C.red],['2 flags',.2561,371,C.red],['1 flag',.1667,870,C.ch],['0 flags',.1013,1510,C.gr]],.37);
+ const bars=(rows,mx)=>rows.map(([l,v,n,c])=>`<div class="pb"><span style="font-weight:600">${l}</span><div><div class="t" style="width:${v/mx*100}%;background:${c}"></div><div class="lbl">${n.toLocaleString('en-US')} companies</div></div><b>${(v*100).toFixed(1)}%</b></div>`).join('');
+ $('pr1').innerHTML=bars([['2+ flags',.365,137,C.red],['1 flag',.163,153,C.ch],['0 flags',.095,306,C.gr]],.37);
 }
 
 const views=['check','over-time','compare','sector','proof'];
