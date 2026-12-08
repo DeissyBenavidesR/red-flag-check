@@ -100,11 +100,16 @@ table.hm{border-collapse:separate;border-spacing:3px;width:100%;font-size:12px}
 .pb{display:grid;grid-template-columns:90px minmax(0,1fr) 60px;gap:8px;align-items:center;margin:8px 0}
 .pb .t{height:30px;border-radius:3px}
 .pb b{font-size:15px;text-align:right}
+table.rt{width:100%;border-collapse:collapse}.rt th{text-align:left;font-size:12px;color:var(--mut);font-weight:400;padding:0 12px 6px 0}.rt td{padding:10px 12px 10px 0;border-top:1px solid var(--bg);vertical-align:top}.rt td:first-child{width:50%}.rt td:nth-child(2){font-weight:700}
+@media(max-width:600px){.rt thead{display:none}.rt tr{display:block;border-top:1px solid var(--bg);padding:8px 0}.rt td{display:block;border:0;padding:2px 0;width:auto!important}}
+table.lt{width:100%;border-collapse:collapse}.lt th{text-align:left;font-size:12px;color:var(--mut);font-weight:400;padding:0 8px 6px 0}.lt td{padding:8px 8px 8px 0;border-top:1px solid var(--bg)}.lt td:nth-child(2),.lt th:nth-child(2){width:96px}.lt td:nth-child(3),.lt th:nth-child(3){width:120px;white-space:nowrap}
+@media(max-width:600px){.lt td:nth-child(2),.lt th:nth-child(2){width:76px}.lt td:nth-child(3),.lt th:nth-child(3){width:64px;white-space:normal;font-size:12px}.lt td:first-child{overflow-wrap:anywhere;font-size:13px}table.lt{table-layout:fixed}}
 .note{font-size:12px;color:var(--mut);margin-top:10px}
 footer{max-width:1100px;margin:0 auto;padding:8px 16px 32px;font-size:12px;color:var(--mut)}
 @media(max-width:700px){.r3{grid-template-columns:minmax(0,1fr)}.r2{grid-template-columns:minmax(0,1fr)}.big,.badge{font-size:20px}h1{font-size:20px}.vs .q{width:70px}.hdr2{grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr)}.brand b{font-size:20px}}
 @media(max-width:600px){.lg{display:none}.sm{display:inline}nav a{padding:10px 8px}.hm td{padding:8px 1px}.hm th{padding:4px 2px}table.hm{border-spacing:2px}}
 @media(max-width:700px){.kp{display:flex;justify-content:space-between;align-items:center;gap:10px}}
+.badge.bs{font-size:12px}
 </style>
 </head>
 <body>
@@ -115,40 +120,67 @@ footer{max-width:1100px;margin:0 auto;padding:8px 16px 32px;font-size:12px;color
 <a href="#over-time" data-v="over-time"><span class="lg">Company over time</span><span class="sm">Over time</span></a>
 <a href="#compare" data-v="compare">Compare</a>
 <a href="#sector" data-v="sector">Sector</a>
+<a href="#list" data-v="list"><span class="lg">Company list</span><span class="sm">List</span></a>
+<a href="#how" data-v="how"><span class="lg">How it works</span><span class="sm">How</span></a>
 <a href="#proof" data-v="proof"><span class="lg">Does it work?</span><span class="sm">Proof</span></a>
 </nav></div></header>
 <main>
 <p id="load" class="sub">Loading data…</p>
 
 <section id="v-check">
+<h1>Check a stock</h1><p class="sub">One annual report (10-K) at a time · seven questions, each compared with the company's own tech group</p>
 <div class="ctl"><div class="pick" id="pA"></div><div class="yrs" id="yrs"></div></div>
 <div style="margin-bottom:12px"><div class="scale"><div class="s1">Red flag</div><div class="s2">OK</div><div class="s3">Strength</div></div>
 <div class="scl"><span>worst 20%</span><span>middle 60%</span><span>best 20%</span></div></div>
 <div class="row r3" id="kpi"></div>
-<div id="memo"></div>
 <div class="cks" id="cks"></div>
 </section>
 
 <section id="v-over-time">
+<h1>Company over time</h1><p class="sub">One report can mislead · the verdict averages the company's last 3 annual reports</p>
 <div class="ctl"><div class="pick" id="pT"></div></div>
 <div class="row r3" id="kpiT"></div>
-<div class="card" style="margin-bottom:12px"><div class="lbl">Red flags in each yearly report (out of 7)</div><div class="cols" id="cols"></div><div class="xl" id="xl"></div>
+<div class="card" style="margin-bottom:12px"><div class="lbl">Red flags in each annual report</div><div class="cols" id="cols"></div><div class="xl" id="xl"></div>
 <div class="leg"><span><i style="background:var(--gr)"></i>LOW (0)</span><span><i style="background:var(--ch)"></i>MEDIUM (1)</span><span><i style="background:var(--red)"></i>HIGH (2+)</span></div></div>
-<div class="card"><div class="lbl">Better than what % of its group, by check and year</div><div class="scroll"><table class="hm" id="hm"></table></div>
+<div class="card"><div class="lbl">Which questions were flagged each year</div><div class="scroll"><table class="hm" id="hm"></table></div>
 <div class="leg"><span><i style="background:var(--red)"></i>Red flag (worst 20%)</span><span><i style="background:var(--bg);border:1px solid var(--gr)"></i>OK</span><span><i style="background:var(--ch)"></i>Strength (best 20%)</span></div></div>
 </section>
 
 <section id="v-compare">
+<h1>Which one is healthier?</h1><p class="sub">One report can mislead · the verdict averages the company's last 3 annual reports</p>
 <div class="ctl"><div class="pick" id="pC1"></div><div class="pick" id="pC2"></div></div>
 <div class="card"><div class="hdr2" id="ch"></div><div class="vs" id="vs"></div><div class="verd" id="verd"></div>
 <p class="note">Bars show how much of its own tech group each company beats on each check, in its latest 10-K. Signal = average red flags over the last 3 reports.</p></div>
 </section>
 
 <section id="v-sector">
+<h1>Is the sector getting weaker?</h1><p class="sub">Share of companies with a HIGH signal in each tech group, year by year</p>
 <div class="chips" id="grp"></div>
-<div class="row r2" id="kpiS"></div>
-<div class="card" style="margin-bottom:12px"><div class="lbl" id="stT"></div><div class="stack" id="stk" style="margin-top:8px"></div></div>
-<div class="card"><div class="lbl">Share of companies with a HIGH signal (2+ red flags), by report year</div><div class="fig" id="fig"></div></div>
+<div class="row r2"><div class="card" id="kpiS"></div><div class="card"><div class="lbl" id="stT"></div><div class="stack" id="stk" style="margin-top:8px"></div></div></div>
+<div class="card"><div class="lbl">Share of companies with a HIGH signal, by annual report year</div><div class="fig" id="fig"></div></div>
+</section>
+
+<section id="v-list">
+<h1>Company list</h1><p class="sub">FY2024 annual reports · signal from the number of red flags</p>
+<div class="chips" id="lg"></div>
+<div class="chips" id="ls"></div>
+<div class="card" style="margin-bottom:12px"><div class="big" id="lc"></div></div>
+<div class="card"><table class="lt"><thead><tr><th>Company</th><th>Signal</th><th>Red flags</th></tr></thead><tbody id="lt"></tbody></table></div>
+</section>
+
+<section id="v-how">
+<h1 style="font-weight:400">How we calculate the <b style="font-weight:700">ratios</b></h1>
+<p class="sub">Each question is answered with one ratio from the company's 10-K.</p>
+<div class="card"><table class="rt"><thead><tr><th>Question</th><th>Ratio</th></tr></thead><tbody>
+<tr><td>Is it funded mainly by its owners, not by debt?</td><td>Equity ÷ Total assets</td></tr>
+<tr><td>Does it make a profit on its assets?</td><td>Net income ÷ Total assets</td></tr>
+<tr><td>Do its operations bring in cash?</td><td>Operating cash flow ÷ Total assets</td></tr>
+<tr><td>Do its assets produce enough sales?</td><td>Revenue ÷ Total assets</td></tr>
+<tr><td>Are its sales growing?</td><td>(Revenue this year − last year) ÷ last year</td></tr>
+<tr><td>Can it pay its short-term bills?</td><td>Current assets ÷ Current liabilities</td></tr>
+<tr><td>Has its stock been rising?</td><td>12-month stock price change (Yahoo Finance)</td></tr>
+</tbody></table>
+<p style="margin:14px 0 0">Each ratio is ranked against the company's tech group: bottom 20% = <b style="color:var(--red)">Red flag</b>, middle 60% = <b>OK</b>, top 20% = <b>Strength</b>.</p></div>
 </section>
 
 <section id="v-proof">
@@ -181,7 +213,7 @@ const IC={
  0:'<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="#B8B8B8" stroke-width="2"/></svg>'};
 const ST=['Not available','RED FLAG','OK','STRENGTH'];
 const EM=['–','🚩','✅','⭐'];
-let D,G,S={a:0,y:0,b:0,g:0};
+let D,G,S={a:0,y:0,b:0,g:0,lg:-1,ls:-1};
 const nm=i=>D.co[i][0], yrsOf=i=>D.co[i][3], last=i=>yrsOf(i)[yrsOf(i).length-1];
 const yr=(i,y)=>yrsOf(i).find(t=>t[0]===y)||last(i);
 const badge=(l,cls='')=>`<span class="badge b${l} ${cls}">${LV[l]}</span>`;
@@ -212,7 +244,7 @@ function renderCheck(){
  <div class="card kp"><div><div class="lbl">Red flags</div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span>${Array.from({length:7},(_,i)=>`<i class="sq ${i<t[1]?'f':''}"></i>`).join('')}</span><span class="big" style="color:var(--red)">${t[1]} of 7</span></div></div>
  <div class="card kp"><div><div class="lbl">Stock 1 year after this report</div></div><div style="text-align:right">${fw}</div></div>`;
  const fl=t[11].map((v,i)=>v===1?SH[i]:null).filter(Boolean);
- $('memo').innerHTML=`<div class="memo ${s===2?'h':''}"><b>${esc(c[0])}, FY${t[0]}:</b> ${t[1]} red flag${t[1]===1?'':'s'}${fl.length?' ('+fl.join(', ')+')':''}. Signal: <b style="color:${s===2?C.red:C.ch}">${LV[s]}</b>. <span class="lbl">Compared with ${esc(D.groups[t[12]])}.</span></div>`;
+
  $('cks').innerHTML=Q.map((q,i)=>{const st=t[11][i],p=t[7][i];
   const btr=p==null?'No data for this check':`Better than ${st===1?'only ':''}${pc(p)} of its group`;
   const tip=p==null?'':`${RL[i]}: ${fv(t[8][i],KX[i])} · group median ${fv(t[9][i],KX[i])}`;
@@ -221,10 +253,12 @@ function renderCheck(){
 
 function renderTime(){
  $('pT').sync();
- const c=D.co[S.a],ys=yrsOf(S.a),l=ys[ys.length-1],hi=ys.filter(t=>sig(t[1])===2).length;
- $('kpiT').innerHTML=`<div class="card kp"><div><div class="lbl">3-year signal (FY${l[0]})</div></div><div>${badge(l[4])}</div></div>
- <div class="card kp"><div><div class="lbl">Average red flags, last 3 reports</div></div><div class="big">${l[3].toFixed(1)}</div></div>
- <div class="card kp"><div><div class="lbl">Years with a HIGH signal</div></div><div class="big">${hi} of ${ys.length}</div></div>`;
+ const c=D.co[S.a],ys=yrsOf(S.a).filter(t=>t[0]>=2022);
+ if(!ys.length){$('kpiT').innerHTML='<div class="card">No reports for FY2022–FY2024.</div>';$('cols').innerHTML=$('xl').innerHTML=$('hm').innerHTML='';return}
+ const av=ys.reduce((x,t)=>x+t[1],0)/ys.length,lv=av>=1.5?2:av>=.5?1:0,last=ys[ys.length-1];
+ $('kpiT').innerHTML=`<div class="card kp"><div><div class="lbl">Risk signal FY2022–FY2024</div></div><div>${badge(lv)}</div></div>
+ <div class="card kp"><div><div class="lbl">Red flags per year</div></div><div class="big">${av.toFixed(1)}</div></div>
+ <div class="card kp"><div><div class="lbl">Tech group</div></div><div style="font-weight:600">${esc(D.groups[last[12]])}</div></div>`;
  $('cols').innerHTML=ys.map(t=>{const s=sig(t[1]);return `<div class="col"><b>${t[1]}</b><i style="height:${t[1]/7*100}%;background:${[C.gr,C.ch,C.red][s]}"></i></div>`}).join('');
  $('xl').innerHTML=ys.map(t=>`<span>FY${t[0]}</span>`).join('');
  $('hm').innerHTML=`<thead><tr><th></th>${ys.map(t=>`<th><span class="lg">FY</span>${t[0]}</th>`).join('')}</tr></thead><tbody>`+SH.map((h,i)=>`<tr><th>${h}</th>${ys.map(t=>{const p=t[7][i],st=t[11][i];return p==null?'<td class="n">–</td>':`<td class="${st===1?'f':st===3?'s':''}">${Math.round(p/100)}%</td>`}).join('')}</tr>`).join('')+'</tbody>';
@@ -248,13 +282,21 @@ function renderSector(){
  const by={};D.co.forEach(c=>c[3].forEach(t=>{if(t[12]===S.g)(by[t[0]]=by[t[0]]||[]).push(t)}));
  const yrs=Object.keys(by).map(Number).sort(),L=yrs[yrs.length-1],rows=by[L];
  const n=[0,0,0];rows.forEach(t=>n[sig(t[1])]++);
- const fc=Array(7).fill(0);rows.forEach(t=>t[11].forEach((v,i)=>{if(v===1)fc[i]++}));
+ const fc=Array(7).fill(0);yrs.forEach(y=>by[y].forEach(t=>t[11].forEach((v,i)=>{if(v===1)fc[i]++})));
  const top=fc.indexOf(Math.max(...fc));
- $('kpiS').innerHTML=`<div class="card"><div class="lbl">Most common red flag, FY${L}</div><div class="big">${SH[top]}</div><div class="lbl">${Q[top]} (${fc[top]} companies)</div></div>
- <div class="card"><div class="lbl">Companies in FY${L}</div><div class="big">${rows.length}</div><div class="lbl">${(n[2]/rows.length*100).toFixed(1)}% have a HIGH signal</div></div>`;
- $('stT').textContent=`FY${L}: ${rows.length} companies by risk signal`;
+ $('kpiS').innerHTML=`<div class="lbl">Most common red flag</div><div class="big">${SH[top]}</div><div class="lbl">${Q[top]}</div>`;
+ $('stT').textContent=`FY${L}: ${rows.length} companies`;
  $('stk').innerHTML=[[2,C.red,'#fff'],[1,C.ch,'#fff'],[0,C.gr,C.ch]].map(([k,b,f])=>n[k]?`<div style="flex:${n[k]};background:${b};color:${f}" title="${LV[k]} ${n[k]}">${n[k]/rows.length>.12?LV[k]+' ':''}${n[k]}</div>`:'').join('');
  S.line=yrs.map(y=>[y,by[y].filter(t=>t[1]>=2).length/by[y].length]);drawLine();
+}
+function renderList(){
+ const gs=['All',...D.groups];
+ $('lg').innerHTML=gs.map((g,i)=>`<button type="button" class="${i-1===S.lg?'on':''}" data-i="${i-1}">${esc(g)}</button>`).join('');
+ $('ls').innerHTML=['All',...LV].map((l,i)=>`<button type="button" class="${i-1===S.ls?'on':''}" data-i="${i-1}">${l}</button>`).join('');
+ const rows=[];D.co.forEach(c=>{const t=c[3].find(t=>t[0]===2024);if(!t)return;if(S.lg>=0&&t[12]!==S.lg)return;const k=sig(t[1]);if(S.ls>=0&&k!==S.ls)return;rows.push([c[0],k,t[1]])});
+ rows.sort((a,b)=>b[2]-a[2]||a[0].localeCompare(b[0]));
+ $('lc').textContent=`${rows.length} companies`;
+ $('lt').innerHTML=rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${badge(r[1],'bs')}</td><td>${'🚩'.repeat(r[2])||'–'}</td></tr>`).join('');
 }
 function drawLine(){
  const f=$('fig'),W=f.clientWidth,H=f.clientHeight;if(!W||!S.line)return;
@@ -271,7 +313,7 @@ function renderProof(){
  $('pr1').innerHTML=bars([['2+ flags',.365,137,C.red],['1 flag',.163,153,C.ch],['0 flags',.095,306,C.gr]],.37);
 }
 
-const views=['check','over-time','compare','sector','proof'];
+const views=['check','over-time','compare','sector','list','how','proof'];
 function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'check';
  views.forEach(k=>{$('v-'+k).classList.toggle('on',k===v)});
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
@@ -284,8 +326,10 @@ Promise.resolve(JSON.parse(document.getElementById('data').textContent)).then(d=
  picker($('pA'),'a','Company',all);picker($('pT'),'a','Company',all);
  picker($('pC1'),'a','Company 1',all);picker($('pC2'),'b','Company 2',renderCompare);
  $('yrs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.y=+b.dataset.y;renderCheck()}});
+ $('lg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.lg=+b.dataset.i;renderList()}});
+ $('ls').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.ls=+b.dataset.i;renderList()}});
  $('grp').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.g=+b.dataset.g;renderSector()}});
- $('load').remove();all();renderSector();renderProof();route();
+ $('load').remove();all();renderSector();renderList();renderProof();route();
  addEventListener('hashchange',route);
 }).catch(()=>{$('load').textContent='Could not load the data. Please refresh the page.'});
 }
