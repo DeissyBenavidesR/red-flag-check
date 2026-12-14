@@ -25,7 +25,7 @@ nav a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid v
 main{max-width:1100px;margin:0 auto;padding:16px}
 .sm{display:none}section{display:none}section.on{display:block}
 h1{font-size:24px;line-height:1.2;margin:4px 0 4px;font-weight:600;text-wrap:balance}
-.sub{font-size:12px;color:var(--mut);margin:0 0 14px}
+.sub{font-size:15px;color:var(--mut);margin:0 0 14px}
 .card{background:var(--wh);border-radius:8px;padding:14px 16px}
 .row{display:grid;gap:12px;margin-bottom:12px}
 .r3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -117,7 +117,7 @@ footer{max-width:1100px;margin:0 auto;padding:8px 16px 32px;font-size:12px;color
 <div class="brand"><b>Red Flag Check</b><span>Black Swans · SAIT Data Analytics Capstone 2026</span></div>
 <nav id="nav">
 <a href="#check" data-v="check">Check<span class="lg"> a stock</span></a>
-<a href="#over-time" data-v="over-time"><span class="lg">Company over time</span><span class="sm">Over time</span></a>
+<a href="#over-time" data-v="over-time"><span class="lg">3-year view</span><span class="sm">3-year</span></a>
 <a href="#compare" data-v="compare">Compare</a>
 <a href="#sector" data-v="sector">Sector</a>
 <a href="#list" data-v="list"><span class="lg">Company list</span><span class="sm">List</span></a>
@@ -137,7 +137,7 @@ footer{max-width:1100px;margin:0 auto;padding:8px 16px 32px;font-size:12px;color
 </section>
 
 <section id="v-over-time">
-<h1>Company over time</h1><p class="sub">One report can mislead · the verdict averages the company's last 3 annual reports</p>
+<h1>3-year view</h1><p class="sub">One report can mislead · the verdict averages the company's last 3 annual reports</p>
 <div class="ctl"><div class="pick" id="pT"></div></div>
 <div class="row r3" id="kpiT"></div>
 <div class="card" style="margin-bottom:12px"><div class="lbl">Red flags in each annual report</div><div class="cols" id="cols"></div><div class="xl" id="xl"></div>
@@ -147,10 +147,10 @@ footer{max-width:1100px;margin:0 auto;padding:8px 16px 32px;font-size:12px;color
 </section>
 
 <section id="v-compare">
-<h1>Which one is healthier?</h1><p class="sub">One report can mislead · the verdict averages the company's last 3 annual reports</p>
+<h1>Which one is healthier?</h1><p class="sub">Bars: latest annual report (FY2024) · Risk level: average of the last 3 reports</p>
 <div class="ctl"><div class="pick" id="pC1"></div><div class="pick" id="pC2"></div></div>
 <div class="card"><div class="hdr2" id="ch"></div><div class="vs" id="vs"></div><div class="verd" id="verd"></div>
-<p class="note">Bars show how much of its own tech group each company beats on each check, in its latest 10-K. Signal = average red flags over the last 3 reports.</p></div>
+</div>
 </section>
 
 <section id="v-sector">
@@ -184,9 +184,9 @@ footer{max-width:1100px;margin:0 auto;padding:8px 16px 32px;font-size:12px;color
 </section>
 
 <section id="v-proof">
-<h1>Companies with 2+ red flags crashed about 3x more often</h1>
-<p style="font-size:15px;margin:0 0 14px">Crash = the stock lost more than half its value in the 12 months after the 10-K. All reports FY2019–FY2024 (3,073 reports).</p>
-<div class="card"><div style="font-weight:600;font-size:15px">% of reports followed by a crash, by number of red flags</div><div id="pr1"></div><p style="font-size:15px;margin:10px 0 0">An alert, not a prediction.</p></div>
+<h1>Companies with 2+ red flags: the stock dropped more than 50% about 3x more often</h1>
+<p style="font-size:15px;margin:0 0 14px">Stock dropped = it lost more than half its value in the 12 months after the 10-K. All reports FY2019–FY2024 (3,073 reports).</p>
+<div class="card"><div style="font-weight:600;font-size:15px">% of reports where the stock dropped more than 50% in the next 12 months</div><div id="pr1"></div><p style="font-size:15px;margin:10px 0 0">An alert, not a prediction.</p></div>
 </section>
 </main>
 <footer>Data: SEC 10-K filings (FY2019–FY2024) and Yahoo Finance month-end prices. Each check compares a company with its own tech group. Student project; not investment advice.</footer>
@@ -239,7 +239,7 @@ function renderCheck(){
  $('pA').sync();
  $('yrs').innerHTML=yrsOf(S.a).map(x=>`<button type="button" class="${x[0]===t[0]?'on':''}" data-y="${x[0]}">FY${x[0]}</button>`).join('');
  const s=sig(t[1]),fd=t[10]?MON[+t[10].slice(5,7)-1]+' '+t[10].slice(0,4):'';
- const fw=t[5]==null?'<div class="big">Not available</div>':`<div class="big" style="color:${t[6]?C.red:C.ch}">${fv(t[5],0)}</div><div class="lbl">${t[6]?'Crashed: lost more than half its value':'Did not crash (no drop over 50%)'}</div>`;
+ const fw=t[5]==null?'<div class="big">Not available</div>':`<div class="big" style="color:${t[6]?C.red:C.ch}">${fv(t[5],0)}</div><div class="lbl">${t[6]?'The stock dropped more than 50%':'The stock did not drop more than 50%'}</div>`;
  $('kpi').innerHTML=`<div class="card kp" title="FY${t[0]} 10-K, filed ${fd}"><div><div class="lbl">Risk signal</div></div><div>${badge(s)}</div></div>
  <div class="card kp"><div><div class="lbl">Red flags</div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span>${Array.from({length:7},(_,i)=>`<i class="sq ${i<t[1]?'f':''}"></i>`).join('')}</span><span class="big" style="color:var(--red)">${t[1]} of 7</span></div></div>
  <div class="card kp"><div><div class="lbl">Stock 1 year after this report</div></div><div style="text-align:right">${fw}</div></div>`;
