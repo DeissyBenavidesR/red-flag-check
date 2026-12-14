@@ -1,20 +1,23 @@
-# Red Flag Check – Black Swans
+# Red Flag Check
 
-SAIT Data Analytics Capstone (PROJ 406), 2026
+A tool that checks a technology company's annual report (10-K) with 7 health checks and compares it with its own tech group. A check is a red flag when the company is in the worst 20% of its group.
 
-## What it does
-7 financial health checks on the 10-K of 675 US tech companies (FY2019–2024). Each check compares the company with its own tech group. Bottom 20% = red flag.
+Capstone project, SAIT PROJ 406 Data Analytics Capstone, Team Black Swans, 2026.
 
 ## Main finding
-FY2023 reports with 2+ red flags: 36.5% of the stocks lost more than half their value in the next 12 months, vs 9.5% with no flags. It is an alert, not a prediction.
 
-## See it
+Reports with 2+ red flags (FY2019–2024): 29% of the stocks dropped more than 50% in the next 12 months, vs 10% with no flags. It is an alert, not a prediction.
+
+## Links
+
 - Website: https://deissybenavidesr.github.io/red-flag-check/
-- Power BI dashboard (live): https://app.powerbi.com/view?r=eyJrIjoiMDlhNWRjNmEtYzM1Zi00OWRjLThmYTUtMDE0ZTIwYmZkMjNlIiwidCI6ImY1MmYyMTgzLTlmNjctNGFkMi1iNjU2LTZmNzU0ZmUxOTZjYiIsImMiOjZ9
+- Power BI dashboard: PEGA_AQUI_EL_ENLACE_VERSION02
 
 ## Tools
-Python (pandas), Power BI, SEC 10-K data, Yahoo Finance prices.
-The website is a web version of my Power BI dashboard, built with AI assistance.
 
-## My role
-Data preparation and Power BI dashboard design.
+- Python (Jupyter notebooks) for data preparation, ratios and red flags
+- Power BI for the dashboard
+- SEC Financial Statement Data Sets (10-K data)
+- Yahoo Finance (stock prices)
+
+The website is a web version of my Power BI dashboard.
